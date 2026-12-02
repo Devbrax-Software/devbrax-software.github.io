@@ -5,25 +5,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DevBrax Software</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
-    h1 { border-bottom: 2px solid #eee; padding-bottom: 10px; }
-    .projeto { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
-    .projeto h2 { margin-top: 0; }
-    a { color: #0969da; text-decoration: none; font-weight: 600; }
+    :root {
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --border: #d0d7de;
+      --accent: #0969da;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 840px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.9rem; }
+    header p { margin: 0; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1.2rem; }
+    .card p { margin: 0 0 16px; color: var(--muted); font-size: 0.95rem; }
+    .links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; }
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
+    .vazio { color: var(--muted); font-style: italic; }
   </style>
 </head>
 <body>
-  <h1>DevBrax Software</h1>
-  <p>Ferramentas e utilitários estáveis disponíveis para uso.</p>
 
-  <div class="projeto">
-    <h2>FindIn</h2>
-    <p>Busca profunda de texto em arquivos locais.</p>
-    <a href="https://github.com/Fabiorsc/FindIn" target="_blank">Ver repositório</a> ·
-    <a href="https://github.com/Fabiorsc/FindIn/releases" target="_blank">Download (Releases)</a>
-  </div>
+  <header>
+    <h1>DevBrax Software</h1>
+    <p>Utilitários e ferramentas estáveis disponíveis para uso.</p>
+  </header>
 
-  <!-- Adicione novos blocos .projeto aqui conforme forem amadurecendo -->
+  <main id="lista-projetos" class="grid"></main>
+
+  <script>
+    // =====================================================================
+    // EDITE APENAS ESTA LISTA PARA ADICIONAR OU REMOVER PROJETOS DA VITRINE
+    // =====================================================================
+    const projetos = [
+      /* Exemplo de como preencher (basta remover o // e ajustar os dados):
+      {
+        nome: "Nome do Projeto",
+        descricao: "Resumo curto do que a ferramenta resolve.",
+        repositorio: "https://github.com/Devbrax-Software/nome-do-projeto",
+        download: "https://github.com/Devbrax-Software/nome-do-projeto/releases/latest"
+      },
+      */
+    ];
+    // =====================================================================
+
+    const container = document.getElementById("lista-projetos");
+
+    if (projetos.length === 0) {
+      container.innerHTML = '<p class="vazio">Em breve novos projetos publicados aqui.</p>';
+    } else {
+      container.innerHTML = projetos.map(p => `
+        <article class="card">
+          <div>
+            <h2>${p.nome}</h2>
+            <p>${p.descricao}</p>
+          </div>
+          <div class="links">
+            ${p.repositorio ? `<a href="${p.repositorio}" target="_blank" rel="noopener">Código-fonte</a>` : ""}
+            ${p.download ? `<a href="${p.download}" target="_blank" rel="noopener">Download</a>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+  </script>
+
 </body>
 </html>
