@@ -3,99 +3,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DevBrax Softwarexx</title>
+  <meta name="description" content="DevBrax Software — portfólio de projetos e soluções de software.">
+  <title>DevBrax Software</title>
   <style>
     :root {
-      --bg: #f8f9fa;
-      --card: #ffffff;
-      --text: #1f2328;
-      --muted: #59636e;
-      --border: #d0d7de;
-      --accent: #0969da;
+      --bg: #111318;
+      --surface: #252a32;
+      --text: #f1f3f5;
+      --muted: #b8c0ca;
+      --card-text: #e7ebf0;
+      --card-muted: #c1c8d1;
+      --border: #515b68;
+      --accent: #8fc1ff;
     }
     * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      max-width: 840px;
-      margin: 40px auto;
-      padding: 0 20px;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 24px 20px;
       line-height: 1.6;
     }
     header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
-      margin-bottom: 28px;
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid #343a44;
     }
-    header h1 { margin: 0 0 6px; font-size: 1.9rem; }
-    header p { margin: 0; color: var(--muted); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
+    header h1 { margin: 0 0 4px; font-size: 2rem; letter-spacing: -0.03em; }
+    header p { margin: 0; color: var(--muted); font-size: 1rem; }
+    main { display: flex; flex-direction: column; gap: 18px; }
+    main > h2 { margin: 0 0 2px; font-size: 1.45rem; }
     .card {
-      background: var(--card);
+      background: var(--surface);
+      color: var(--card-text);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      border-radius: 9px;
+      padding: 22px 24px;
     }
-    .card h2 { margin: 0 0 8px; font-size: 1.2rem; }
-    .card p { margin: 0 0 16px; color: var(--muted); font-size: 0.95rem; }
-    .links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; }
-    a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    a:hover { text-decoration: underline; }
-    .vazio { color: var(--muted); font-style: italic; }
+    .card h3 { margin: 0 0 4px; font-size: 1.3rem; color: #fff; }
+    .card .resumo { margin: 0 0 12px; color: #e0e5eb; font-weight: 600; }
+    .card .detalhes { margin: 0 0 16px; color: var(--card-muted); }
+    .card a, footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .card a:hover, footer a:hover { text-decoration: underline; }
+    footer {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 24px;
+      margin-top: 36px;
+      padding: 16px 0 4px;
+      border-top: 1px solid #343a44;
+    }
+    .footer-marca strong { display: block; font-size: 0.95rem; color: var(--text); }
+    .footer-marca span { display: block; color: var(--muted); font-size: 0.78rem; }
+    .footer-contato { color: var(--muted); font-size: 0.78rem; }
+    .footer-contato strong { display: block; color: var(--text); font-size: 0.82rem; }
+    .footer-github { font-size: 0.82rem; }
+    @media (max-width: 600px) {
+      body { padding: 32px 16px 16px; }
+      footer { grid-template-columns: 1fr auto; gap: 14px; }
+      .footer-contato { grid-column: 1 / -1; grid-row: 2; }
+    }
   </style>
 </head>
 <body>
-
   <header>
     <h1>DevBrax Software</h1>
-    <p>Utilitários e ferramentas estáveis disponíveis para uso.</p>
+    <p>Desenvolvimento de soluções e ferramentas de software.</p>
   </header>
 
-  <main id="lista-projetos" class="grid"></main>
+  <main id="lista-projetos">
+    <h2>Projetos</h2>
+  </main>
+
+  <footer>
+    <div class="footer-marca">
+      <strong>DevBrax Software</strong>
+      <span>Portfólio de projetos e soluções de software.</span>
+    </div>
+    <div class="footer-contato">
+      <strong>Contato</strong>
+      <span>Canal de contato em definição.</span>
+    </div>
+    <div class="footer-github">
+      <a href="https://github.com/Fabiorsc" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
 
   <script>
     // =====================================================================
     // EDITE APENAS ESTA LISTA PARA ADICIONAR OU REMOVER PROJETOS DA VITRINE
     // =====================================================================
     const projetos = [
-      /* Exemplo de como preencher (basta remover o // e ajustar os dados):
       {
-        nome: "Nome do Projeto",
-        descricao: "Resumo curto do que a ferramenta resolve.",
-        repositorio: "https://github.com/Devbrax-Software/nome-do-projeto",
-        download: "https://github.com/Devbrax-Software/nome-do-projeto/releases/latest"
+        nome: "FindIn",
+        resumo: "Pesquisa de arquivos e conteúdo em diferentes formatos.",
+        detalhes: "Aplicativo desktop para Windows que permite localizar arquivos e pesquisar termos dentro de documentos. Oferece suporte a diversos formatos e recursos de processamento paralelo para pesquisar grandes volumes de arquivos.",
+        pagina: "https://devbrax-software.github.io/projetos/findin.html"
       },
-      */
+      {
+        nome: "Bank Statement Manager (BSM)",
+        resumo: "Organização e gerenciamento de extratos bancários.",
+        detalhes: "Aplicativo desktop para importar, organizar e consultar movimentações bancárias. Os dados são armazenados localmente em uma base SQLite, permitindo manter as informações sob controle do usuário.",
+        pagina: "https://devbrax-software.github.io/projetos/bsm.html"
+      }
     ];
     // =====================================================================
 
     const container = document.getElementById("lista-projetos");
 
     if (projetos.length === 0) {
-      container.innerHTML = '<p class="vazio">Em breve novos projetos publicados aqui.</p>';
+      container.insertAdjacentHTML("beforeend", '<p>Nenhum projeto publicado no momento.</p>');
     } else {
-      container.innerHTML = projetos.map(p => `
+      container.insertAdjacentHTML("beforeend", projetos.map((p, i) => `
         <article class="card">
-          <div>
-            <h2>${p.nome}</h2>
-            <p>${p.descricao}</p>
-          </div>
-          <div class="links">
-            ${p.repositorio ? `<a href="${p.repositorio}" target="_blank" rel="noopener">Código-fonte</a>` : ""}
-            ${p.download ? `<a href="${p.download}" target="_blank" rel="noopener">Download</a>` : ""}
-          </div>
+          <h3>${p.nome}</h3>
+          <p class="resumo">${p.resumo}</p>
+          <p class="detalhes">${p.detalhes}</p>
+          <a href="${p.pagina}" target="_blank" rel="noopener">Conhecer projeto</a>
         </article>
-      `).join("");
+      `).join(""));
     }
   </script>
-
 </body>
 </html>
