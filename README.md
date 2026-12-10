@@ -64,7 +64,7 @@ As páginas atuais concentram seus estilos CSS diretamente nos próprios arquivo
 | GitHub Pages | Publicação e hospedagem do site. |
 | Git / GitHub | Versionamento e gerenciamento do código-fonte. |
 
-O site utiliza tecnologias nativas da plataforma web, sem dependência de frameworks JavaScript ou bibliotecas externas para sua estrutura principal.
+O site utiliza HTML5, CSS3 e JavaScript puro (Vanilla JavaScript), sem dependência de frameworks ou bibliotecas externas. O JavaScript é utilizado para montar dinamicamente a lista de projetos apresentada na página inicial.
 
 ---
 
@@ -88,35 +88,6 @@ Para adicionar ou remover um projeto da vitrine, edite essa lista no arquivo `in
 Cada projeto possui uma página HTML própria, responsável por apresentar sua finalidade, funcionalidades, tecnologias e links relevantes.
 
 Ao atualizar informações de um projeto, mantenha os endereços de repositório, páginas e downloads alinhados com os respectivos projetos.
-
----
-
-## Executar localmente
-
-O site utiliza HTML, CSS e JavaScript nativos. Não é necessário instalar Python, Node.js, gerenciadores de pacotes ou dependências adicionais para visualizar as páginas.
-
-### Pré-requisitos
-
-- Navegador web atualizado.
-- Git, caso deseje clonar o repositório.
-
-### Instalação
-
-1. Clone o repositório:
-
-~~~bash
-git clone https://github.com/Devbrax-Software/devbrax-software.github.io.git
-~~~
-
-2. Acesse a pasta:
-
-~~~bash
-cd devbrax-software.github.io
-~~~
-
-3. Abra o arquivo `index.html` em um navegador.
-
-As páginas individuais também podem ser abertas diretamente a partir do diretório `projetos/`.
 
 ---
 
